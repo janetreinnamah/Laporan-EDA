@@ -24,28 +24,14 @@ Melalui analisis data transaksi Q Optik, diharapkan diperoleh informasi yang dap
 
 ## 4. Dataset
 
-Dataset berasal dari catatan transaksi operasional Q Optik yang mencakup periode Maret 2023 hingga 13 Oktober 2026.
+Dataset berasal dari catatan transaksi operasional Q Optik yang mencakup periode Maret 2023 hingga Oktober 2026. Data tersebut digunakan untuk menganalisis karakteristik pelanggan dan pola transaksi.
 
-Dataset akhir untuk analisis pelanggan memiliki:
+Dataset akhir pelanggan yang digunakan dalam analisis memiliki:
 - Jumlah data: 2.260 pelanggan.
-- Jumlah atribut: 14 kolom.
-- Jumlah missing values pada dataset akhir: 0.
+- Jumlah atribut awal: 14 kolom.
+- Jumlah missing values: 0.
 
-Atribut dataset meliputi:
-- ID_PELANGGAN
-- FREQUENCY
-- MONETARY
-- AVG_PURCHASE
-- FIRST_PURCHASE
-- LAST_PURCHASE
-- RECENCY
-- TENURE
-- CHURN
-- STATUS_CHURN
-- PRODUCT_DIVERSITY
-- LENS_DIVERSITY
-- MOST_PURCHASED_FRAME
-- MOST_PURCHASED_LENS
+Selanjutnya, dilakukan proses feature engineering dengan menambahkan empat atribut, yaitu `LAST_PURCHASE_MONTH`, `LAST_PURCHASE_DAYOFWEEK`, `LAST_PURCHASE_IS_WEEKEND`, dan `RECENCY_GROUP`. Dengan demikian, dataset hasil feature engineering memiliki 18 kolom.
 
 ## 5. Definisi dan Periode Customer Churn
 
@@ -95,18 +81,19 @@ Hasil tersebut menunjukkan bahwa sebagian besar pelanggan memiliki frekuensi pem
 
 ### 7.3 Analisis Korelasi
 
-Beberapa hubungan kuat antarvariabel numerik ditemukan:
-- FREQUENCY dan PRODUCT_DIVERSITY: Pearson 0,952.
-- RECENCY dan TENURE: Pearson 0,927.
-- MONETARY dan AVG_PURCHASE: Pearson 0,810.
+Beberapa hubungan kuat antarvariabel numerik ditemukan berdasarkan analisis korelasi Pearson dan Spearman:
 
-Hubungan tersebut menunjukkan adanya keterkaitan informasi antarfitur yang perlu diperhatikan dalam proses pemilihan fitur pada tahap pemodelan.
+- FREQUENCY dan PRODUCT_DIVERSITY: Pearson 0,952 dan Spearman 0,959.
+- RECENCY dan TENURE: Pearson 0,927 dan Spearman 0,922.
+- MONETARY dan AVG_PURCHASE: Pearson 0,810 dan Spearman 0,885.
+
+Hasil tersebut menunjukkan adanya keterkaitan informasi antarfitur yang perlu diperhatikan dalam proses pemilihan fitur dan pengembangan model prediksi churn.
 
 ### 7.4 Penanganan Pencilan
 
-Deteksi pencilan dilakukan menggunakan metode Interquartile Range (IQR).
+Deteksi pencilan dilakukan menggunakan metode Interquartile Range (IQR). Dari 6.808 transaksi valid yang diperiksa, ditemukan 446 pencilan atau sekitar 6,55%. Seluruh pencilan yang terdeteksi berada di atas batas atas IQR.
 
-Dari 6.808 transaksi yang diperiksa, ditemukan 446 pencilan atau sekitar 6,55%. Pencilan yang masih dinilai valid dipertahankan, sedangkan transaksi yang terbukti mengalami kesalahan pencatatan diperbaiki berdasarkan hasil pemeriksaan.
+Sebagian besar pencilan dipertahankan karena masih berpotensi merepresentasikan transaksi yang valid. Namun, ditemukan satu transaksi pada Sheet_5 dengan nominal awal Rp18.000.000 yang telah dikonfirmasi sebagai kesalahan pencatatan dan diperbaiki menjadi Rp1.800.000.
 
 ## 8. Kesimpulan
 
