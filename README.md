@@ -1,62 +1,143 @@
 # Exploratory Data Analysis (EDA) – Customer Churn Q Optik
 
-## Deskripsi Proyek
-Proyek ini merupakan analisis eksplorasi data (Exploratory Data Analysis/EDA) terhadap data transaksi pelanggan Q Optik. Analisis dilakukan untuk memahami karakteristik pelanggan, pola pembelian, serta mengidentifikasi pelanggan yang mengalami churn.
+## 1. Deskripsi Proyek
 
-## Tujuan Analisis
-1. Memahami karakteristik dan kualitas data pelanggan.
-2. Mengidentifikasi pola transaksi dan perilaku pembelian pelanggan.
-3. Menganalisis karakteristik pelanggan berdasarkan frekuensi, nilai transaksi, dan waktu pembelian.
-4. Mengidentifikasi pelanggan churn dan non-churn.
-5. Menemukan hubungan antarvariabel yang relevan untuk analisis pelanggan.
+Proyek ini merupakan kegiatan Exploratory Data Analysis (EDA) terhadap data transaksi pelanggan Q Optik. Analisis dilakukan untuk memahami karakteristik pelanggan, pola pembelian, kualitas data, serta faktor-faktor yang berkaitan dengan kondisi customer churn.
 
-## Dataset
-Dataset yang digunakan merupakan data transaksi pelanggan Q Optik yang diolah dari beberapa sheet Excel.
+Proyek ini menjadi tahap eksplorasi dan persiapan data untuk pengembangan sistem prediksi churn pelanggan menggunakan pendekatan Machine Learning berbasis Ensemble Learning.
 
-Dataset hasil pengolahan mencakup informasi:
-- ID pelanggan
-- Frekuensi pembelian
-- Nilai pembelian (Monetary)
-- Rata-rata pembelian
-- Pembelian pertama dan terakhir
-- Recency
-- Tenure
-- Status churn
-- Keragaman produk dan lensa
+## 2. Latar Belakang
 
-## Metode dan Tahapan Analisis
-Analisis dilakukan melalui beberapa tahapan:
-1. Pemeriksaan kualitas data.
-2. Penanganan missing values dan duplikasi.
-3. Pemeriksaan outlier.
-4. Eksplorasi karakteristik data.
-5. Transformasi dan pengolahan data.
-6. Analisis hubungan antarvariabel.
-7. Identifikasi dan analisis status churn pelanggan.
+Kehilangan pelanggan merupakan salah satu permasalahan yang dapat memengaruhi keberlangsungan bisnis. Oleh karena itu, analisis terhadap riwayat transaksi pelanggan diperlukan untuk memahami pola pembelian dan mengidentifikasi pelanggan yang tidak melakukan transaksi kembali dalam periode pengamatan.
 
-## Hasil Analisis
-Berdasarkan hasil pengolahan data dalam laporan, diperoleh:
-- Total pelanggan: 2.260.
-- Pelanggan churn: 1.960 (86,73%).
-- Pelanggan non-churn: 300 (13,27%).
+Melalui analisis data transaksi Q Optik, diharapkan diperoleh informasi yang dapat mendukung pengembangan sistem prediksi churn serta penyusunan strategi retensi pelanggan yang lebih terarah.
 
-Hasil tersebut digunakan untuk memahami kondisi pelanggan dan pola churn pada Q Optik.
+## 3. Tujuan Analisis
 
-## Struktur Repository
-- `README.md` – Dokumentasi proyek.
-- `Laporan EDA Janet.pdf` – Laporan hasil analisis EDA.
-- `datascienceJanet.ipynb` – Notebook pengolahan dan analisis data.
+1. Memeriksa kualitas dan struktur data transaksi pelanggan.
+2. Mengidentifikasi missing values, duplikasi, dan pencilan.
+3. Memahami karakteristik dan distribusi data pelanggan.
+4. Menganalisis pola pembelian berdasarkan frekuensi, nilai transaksi, dan waktu pembelian.
+5. Menganalisis hubungan antarvariabel numerik dan kategorikal.
+6. Mengidentifikasi distribusi pelanggan berdasarkan status churn.
+7. Menyiapkan informasi dan fitur yang relevan untuk pengembangan model prediksi churn.
 
-## Tools yang Digunakan
+## 4. Dataset
+
+Dataset berasal dari catatan transaksi operasional Q Optik yang mencakup periode Maret 2023 hingga 13 Oktober 2026.
+
+Dataset akhir untuk analisis pelanggan memiliki:
+- Jumlah data: 2.260 pelanggan.
+- Jumlah atribut: 14 kolom.
+- Jumlah missing values pada dataset akhir: 0.
+
+Atribut dataset meliputi:
+- ID_PELANGGAN
+- FREQUENCY
+- MONETARY
+- AVG_PURCHASE
+- FIRST_PURCHASE
+- LAST_PURCHASE
+- RECENCY
+- TENURE
+- CHURN
+- STATUS_CHURN
+- PRODUCT_DIVERSITY
+- LENS_DIVERSITY
+- MOST_PURCHASED_FRAME
+- MOST_PURCHASED_LENS
+
+## 5. Definisi dan Periode Customer Churn
+
+Penentuan status churn menggunakan dua periode:
+
+- Periode observasi: 9 Januari 2024 sampai 2 Januari 2025.
+- Periode prediksi: 3 Januari 2025 sampai 13 Oktober 2026.
+
+Pelanggan dikategorikan sebagai churn apabila tidak melakukan transaksi selama periode prediksi. Pelanggan yang melakukan setidaknya satu transaksi dalam periode tersebut dikategorikan sebagai non-churn.
+
+Definisi ini merupakan definisi operasional berdasarkan rentang data yang tersedia dan tidak secara langsung membuktikan bahwa pelanggan telah berhenti menggunakan layanan Q Optik secara permanen.
+
+## 6. Metodologi Analisis
+
+Tahapan analisis meliputi:
+
+1. Pemeriksaan dan inspeksi data.
+2. Pemeriksaan kualitas data.
+3. Identifikasi dan penanganan missing values.
+4. Pemeriksaan duplikasi dan konsistensi data.
+5. Analisis karakteristik dan distribusi data.
+6. Transformasi data.
+7. Analisis hubungan antarvariabel.
+8. Deteksi dan penanganan pencilan menggunakan metode Interquartile Range (IQR).
+9. Pembentukan dan analisis fitur pelanggan.
+10. Analisis distribusi status churn.
+
+## 7. Hasil dan Temuan Utama
+
+### 7.1 Distribusi Status Churn
+
+Dari total 2.260 pelanggan:
+- Churn: 1.960 pelanggan (86,73%).
+- Non-Churn: 300 pelanggan (13,27%).
+
+Distribusi tersebut menunjukkan adanya ketidakseimbangan kelas (class imbalance).
+
+### 7.2 Karakteristik Pembelian
+
+- Rata-rata FREQUENCY sebesar 1,16 dengan median 1.
+- Rata-rata MONETARY sebesar Rp610.143,80.
+- Rata-rata AVG_PURCHASE sebesar Rp528.068,80.
+- Rata-rata PRODUCT_DIVERSITY sebesar 1,14.
+- Rata-rata LENS_DIVERSITY sebesar 1,07.
+
+Hasil tersebut menunjukkan bahwa sebagian besar pelanggan memiliki frekuensi pembelian dan keragaman produk yang relatif terbatas.
+
+### 7.3 Analisis Korelasi
+
+Beberapa hubungan kuat antarvariabel numerik ditemukan:
+- FREQUENCY dan PRODUCT_DIVERSITY: Pearson 0,952.
+- RECENCY dan TENURE: Pearson 0,927.
+- MONETARY dan AVG_PURCHASE: Pearson 0,810.
+
+Hubungan tersebut menunjukkan adanya keterkaitan informasi antarfitur yang perlu diperhatikan dalam proses pemilihan fitur pada tahap pemodelan.
+
+### 7.4 Penanganan Pencilan
+
+Deteksi pencilan dilakukan menggunakan metode Interquartile Range (IQR).
+
+Dari 6.808 transaksi yang diperiksa, ditemukan 446 pencilan atau sekitar 6,55%. Pencilan yang masih dinilai valid dipertahankan, sedangkan transaksi yang terbukti mengalami kesalahan pencatatan diperbaiki berdasarkan hasil pemeriksaan.
+
+## 8. Kesimpulan
+
+Hasil EDA menunjukkan bahwa pelanggan Q Optik didominasi oleh kategori churn berdasarkan definisi operasional periode prediksi yang digunakan. Mayoritas pelanggan memiliki frekuensi pembelian yang relatif rendah, sementara distribusi nominal pembelian cenderung menceng ke kanan.
+
+Analisis korelasi juga menunjukkan adanya hubungan kuat pada beberapa fitur numerik. Temuan tersebut menjadi dasar untuk mempertimbangkan proses pemilihan fitur, penanganan ketidakseimbangan kelas, serta pengembangan model prediksi churn berbasis Ensemble Learning.
+
+## 9. Tools dan Library
+
 - Python
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
-- Google Colab / Jupyter Notebook
+- Google Colab
+- Jupyter Notebook
 
-## Dokumentasi
-Laporan lengkap dan tahapan analisis dapat dilihat melalui file PDF dan notebook yang tersedia pada repository ini.
+## 10. Struktur Repository
 
-## Penulis
+- `README.md` – Dokumentasi dan ringkasan proyek.
+- `datascienceJanet.ipynb` – Notebook pengolahan data dan analisis EDA.
+- `Laporan EDA JanetRosellaReinnamah_2MA41D020.pdf` – Laporan lengkap hasil analisis.
+
+## 11. Dokumentasi Proyek
+
+Dokumentasi lengkap mengenai tahapan pengolahan data, hasil eksplorasi, visualisasi, dan pembahasan dapat dilihat pada laporan PDF dan notebook yang tersedia dalam repository ini.
+
+## 12. Penulis
+
 Janet Rosella Reinnamah
+
+Program Studi Magister Ilmu Komputer  
+Universitas AMIKOM Purwokerto  
+2026
