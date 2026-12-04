@@ -125,7 +125,8 @@ Analisis korelasi juga menunjukkan adanya hubungan kuat pada beberapa fitur nume
 
 ### 11.2 Korelasi Antarvariabel
 
-![Correlation Heatmap](images/correlation_heatmap.png)
+![Correlation Heatmap](images/correlation_heatmap_spearman.png)
+![Correlation Heatmap](images/correlation_heatmap_pearson.png)
 
 ### 11.3 Identifikasi Outlier
 
