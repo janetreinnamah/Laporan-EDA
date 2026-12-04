@@ -119,7 +119,25 @@ Analisis korelasi juga menunjukkan adanya hubungan kuat pada beberapa fitur nume
 
 ## 11. Dokumentasi Proyek
 
-Dokumentasi lengkap mengenai tahapan pengolahan data, hasil eksplorasi, visualisasi, dan pembahasan dapat dilihat pada laporan PDF dan notebook yang tersedia dalam repository ini.
+### 11.1 Distribusi Customer Churn
+
+![Distribusi Customer Churn](images/churn_distribution.png)
+
+### 11.2 Korelasi Antarvariabel
+
+![Correlation Heatmap](images/correlation_heatmap.png)
+
+### 11.3 Identifikasi Outlier
+
+![Outlier Boxplot](images/outlier_boxplot.png)
+
+### 11.4 Distribusi Nilai Pembelian
+
+![Purchase Distribution](images/purchase_distribution.png)
+
+### 11.5 Analisis Karakteristik Churn
+
+![Churn Analysis](images/churn_analysis.png)
 
 ## 12. Penulis
 
